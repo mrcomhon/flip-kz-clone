@@ -1,0 +1,112 @@
+.section {
+  container-type: inline-size;
+  padding-block: toRem(12);
+}
+
+// Заголовок подборки на flip.kz: 22px / 600, синий.
+.title {
+  margin-bottom: toRem(12);
+  color: var(--color-link);
+  font-size: toRem(22);
+  font-weight: 600;
+  line-height: 1.3;
+
+  @include mobile {
+    font-size: toRem(18);
+  }
+}
+
+// «Все товары» — тот же размер, но серый.
+.titleMuted {
+  color: var(--color-title-muted);
+}
+
+.list {
+  @include product-columns;
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & > li {
+    min-width: 0;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--product-columns), minmax(0, 1fr));
+  gap: var(--product-gap);
+}
+
+.carousel {
+  position: relative;
+}
+
+.track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(
+    (100% - (var(--product-columns) - 1) * var(--product-gap)) /
+      var(--product-columns)
+  );
+  gap: var(--product-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  & > li {
+    scroll-snap-align: start;
+  }
+}
+
+.arrow {
+  @include flex-center;
+
+  position: absolute;
+  inset-block-start: toRem(100);
+  z-index: 2;
+  width: toRem(40);
+  height: toRem(40);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--color-black);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--transition-duration);
+
+  svg {
+    width: toRem(22);
+    height: toRem(22);
+  }
+
+  .carousel:hover &,
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: toRem(2) solid var(--color-blue-grand);
+    outline-offset: toRem(2);
+  }
+
+  @media (any-hover: none) {
+    display: none;
+  }
+}
+
+.arrowBack {
+  inset-inline-start: toRem(-12);
+}
+
+.arrowForward {
+  inset-inline-end: toRem(-12);
+}

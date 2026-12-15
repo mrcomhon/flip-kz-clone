@@ -24,7 +24,7 @@ export default async function SearchPage({
   return (
     <main>
       <SearchTitle query={query} />
-      <ProductCatalog searchQuery={query} badges={[]} />
+      <ProductCatalog searchQuery={query} />
     </main>
   );
 }
