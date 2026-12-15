@@ -42,3 +42,27 @@
   clip: rect(0 0 0 0) !important;
   overflow: hidden !important;
 }
+
+// Сколько карточек в ряду. Считается от ширины контейнера, а не окна:
+// у главной слева меню, у поиска — фильтр, и ширина ленты разная.
+// Родитель обязан объявить `container-type: inline-size`.
+@mixin product-columns {
+  --product-columns: 6;
+  --product-gap: #{toRem(8)};
+
+  @container (width < #{toRem(1400)}) {
+    --product-columns: 5;
+  }
+
+  @container (width < #{toRem(1100)}) {
+    --product-columns: 4;
+  }
+
+  @container (width < #{toRem(860)}) {
+    --product-columns: 3;
+  }
+
+  @container (width < #{toRem(600)}) {
+    --product-columns: 2;
+  }
+}

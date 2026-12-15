@@ -1,20 +1,18 @@
 "use client";
 
 import { Container } from "@/components/layout/Container";
-import { ProductCard } from "./ProductCard";
 import styles from "./ProductCatalog.module.scss";
-import clsx from "clsx";
 import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
-import type { ProductSection } from "@/data/productData";
+import type { Product } from "@/data/productData";
+import { ProductGrid } from "./ProductGrid";
 
 type ProductCatalogProps = {
   searchQuery: string;
-  badges: string[];
 };
 
-export function ProductCatalog({ searchQuery, badges }: ProductCatalogProps) {
-  const [sections, setSections] = useState<ProductSection[]>([]);
+export function ProductCatalog({ searchQuery }: ProductCatalogProps) {
+  const [products, setProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
   const { t } = useTranslation();
@@ -26,21 +24,20 @@ export function ProductCatalog({ searchQuery, badges }: ProductCatalogProps) {
         setIsError(false);
         const params = new URLSearchParams();
         params.set("search", searchQuery);
-        badges.forEach((badge) => params.append("badges", badge));
         const response = await fetch(`/api/products?${params}`);
         if (!response.ok) throw new Error("error");
-        const data = await response.json();
-        setSections(data);
+        const data: Product[] = await response.json();
+        setProducts(data);
       } catch {
         setIsError(true);
-        setSections([]);
+        setProducts([]);
       } finally {
         setIsLoading(false);
       }
     }
 
     load();
-  }, [searchQuery, badges]);
+  }, [searchQuery]);
 
   let message = t("product.notFound");
   if (isLoading) {
@@ -52,31 +49,11 @@ export function ProductCatalog({ searchQuery, badges }: ProductCatalogProps) {
 
   return (
     <Container>
-      {sections.length === 0 && <p className={styles.notFound}>{message}</p>}
-      {sections.map((section) => {
-        const isGridSection = section.key === "extra";
-
-        return (
-          <section className={styles.section} key={section.key}>
-            <h2 className={styles.title}>{t(`badge.${section.key}`)}</h2>
-            <ul
-              role="list"
-              className={clsx(
-                styles.ul,
-                isGridSection ? styles.ulGrid : styles.ulSlider,
-              )}
-            >
-              {section.items.map((product) => {
-                return (
-                  <li key={product.id}>
-                    <ProductCard product={product} />
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        );
-      })}
+      {products.length === 0 ? (
+        <p className={styles.notFound}>{message}</p>
+      ) : (
+        <ProductGrid products={products} />
+      )}
     </Container>
   );
 }
