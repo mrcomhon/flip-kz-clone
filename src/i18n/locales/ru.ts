@@ -88,15 +88,56 @@ const ru = {
     extra: "Разное",
   },
 
+  categories: {
+    books: "Книги",
+    beauty: "Красота",
+    food: "Продукты",
+    pets: "Зоотовары",
+    home: "Товары для дома",
+    health: "Здоровье",
+    garden: "Сад и огород",
+    kids: "Детские товары",
+    clothes: "Одежда, обувь, аксессуары",
+    office: "Канцтовары",
+    electronics: "Электроника",
+    appliances: "Бытовая техника",
+    repair: "Строительство и ремонт",
+    auto: "Автотовары",
+    sport: "Спорт, отдых и туризм",
+  },
+
   product: {
     notFound: "Ничего не найдено",
     loading: "Загрузка…",
     error: "Не удалось загрузить товары",
     addToFavorites: "Добавить в избранное: {{name}}",
+    price: "Цена:",
+    oldPrice: "Цена без скидки:",
+    rating_one: "Рейтинг {{rating}} из 5, {{count}} отзыв",
+    rating_few: "Рейтинг {{rating}} из 5, {{count}} отзыва",
+    rating_many: "Рейтинг {{rating}} из 5, {{count}} отзывов",
+    rating_other: "Рейтинг {{rating}} из 5, {{count}} отзыва",
+    delivery: "Доставим бесплатно",
+    outOfStock: "Нет в наличии",
+    badges: {
+      label: "Метки товара",
+      ad: "реклама",
+      new: "новинка",
+      installment: "Рассрочка",
+    },
+    scrollBack: "Прокрутить назад",
+    scrollForward: "Прокрутить вперёд",
   },
 
   homePage: {
     title: "Каталог товаров",
+    collections: {
+      gifts: "Подарки к Новому году",
+      hits: "Хиты продаж",
+      sale: "Скидки недели",
+      new: "Новинки",
+    },
+    allProducts: "Все товары",
   },
 
   searchPage: {
