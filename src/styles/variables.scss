@@ -18,6 +18,15 @@
   --color-blue-grand: #0567BA;
   --color-blue-deep: #084A83;
 
+  // Цвета сняты с flip.kz через getComputedStyle — см. flip-kz-spec.md.
+  --color-link: #005bb5;
+  --color-text-muted: #717171;
+  --color-title-muted: #555;
+  --color-star: #ffb800;
+  --color-badge-ad: #777;
+  --color-badge-green: #739c12;
+  --color-image-placeholder: #f2f2f2;
+
   --border-radius-small: #{toRem(8)};
   --border-radius-medium: #{toRem(10)};
 

@@ -1,0 +1,30 @@
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: toRem(4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badge {
+  padding: toRem(2) toRem(4);
+  border-radius: toRem(4);
+  color: var(--color-white);
+  font-size: toRem(12);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.ad {
+  background-color: var(--color-badge-ad);
+}
+
+.discount {
+  background-color: var(--color-pink);
+}
+
+.installment,
+.new {
+  background-color: var(--color-badge-green);
+}
