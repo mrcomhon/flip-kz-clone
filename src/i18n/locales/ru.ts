@@ -81,13 +81,6 @@ const ru = {
     copyright: "© 2026 FlipClone — учебный проект, не связан с Flip.kz",
   },
 
-  badge: {
-    all: "Все",
-    lego: "Lego",
-    clothes: "Одежда",
-    extra: "Разное",
-  },
-
   categories: {
     books: "Книги",
     beauty: "Красота",

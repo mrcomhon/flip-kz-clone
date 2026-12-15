@@ -83,13 +83,6 @@ const kk = {
     copyright: "© 2026 FlipClone — оқу жобасы, Flip.kz-ке қатысы жоқ",
   },
 
-  badge: {
-    all: "Барлығы",
-    lego: "Lego",
-    clothes: "Киім",
-    extra: "Әртүрлі",
-  },
-
   categories: {
     books: "Кітаптар",
     beauty: "Сұлулық",
