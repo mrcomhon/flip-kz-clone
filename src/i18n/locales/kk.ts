@@ -80,7 +80,7 @@ const kk = {
       appStore: "App Store-дан жүктеп алу",
     },
 
-    copyright: "© 2007–2026 FlipClone.kz ЖШС",
+    copyright: "© 2026 FlipClone — оқу жобасы, Flip.kz-ке қатысы жоқ",
   },
 
   badge: {

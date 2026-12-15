@@ -78,7 +78,7 @@ const ru = {
       appStore: "Скачать в App Store",
     },
 
-    copyright: "© 2007–2026 ТОО FlipClone.kz",
+    copyright: "© 2026 FlipClone — учебный проект, не связан с Flip.kz",
   },
 
   badge: {
