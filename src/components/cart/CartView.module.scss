@@ -1,0 +1,233 @@
+.page {
+  padding-block: toRem(12) toRem(40);
+}
+
+.title {
+  margin-bottom: toRem(14);
+  font-size: toRem(26);
+  font-weight: 500;
+}
+
+// Серая плашка «Корзина пуста», как на flip.kz.
+.notice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: toRem(6);
+  padding: toRem(16);
+  border-radius: var(--border-radius-medium);
+  background-color: var(--color-gray-3);
+  font-size: toRem(14);
+}
+
+.noticeTitle {
+  display: flex;
+  align-items: center;
+  gap: toRem(6);
+  margin-bottom: toRem(14);
+  font-size: toRem(20);
+  font-weight: 500;
+}
+
+.sad {
+  width: toRem(24);
+  height: toRem(24);
+  color: #c79a00;
+}
+
+.noticeLink {
+  margin-top: toRem(8);
+  color: var(--color-link);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) toRem(320);
+  align-items: start;
+  gap: toRem(20);
+
+  @include tablet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border: var(--border);
+  border-radius: var(--border-radius-medium);
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: toRem(96) minmax(0, 1fr) auto toRem(130);
+  align-items: center;
+  gap: toRem(16);
+  padding: toRem(12) toRem(16);
+
+  & + & {
+    border-top: var(--border);
+  }
+
+  @include mobile {
+    grid-template-columns: toRem(72) minmax(0, 1fr);
+    gap: toRem(10);
+  }
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: toRem(4);
+  min-width: 0;
+}
+
+.name {
+  color: var(--color-black);
+  font-size: toRem(15);
+  font-weight: 500;
+  text-decoration: none;
+
+  @include hover {
+    color: var(--color-link);
+  }
+}
+
+.subtitle {
+  color: var(--color-text-muted);
+  font-size: toRem(12);
+}
+
+.remove {
+  display: inline-flex;
+  align-items: center;
+  gap: toRem(4);
+  margin-top: toRem(4);
+  padding: 0;
+  border: 0;
+  color: var(--color-text-muted);
+  background: none;
+  font: inherit;
+  font-size: toRem(13);
+  cursor: pointer;
+
+  svg {
+    width: toRem(16);
+    height: toRem(16);
+  }
+
+  @include hover {
+    color: var(--color-red);
+  }
+}
+
+.stepper {
+  @include mobile {
+    grid-column: 2;
+  }
+}
+
+.prices {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+
+  @include mobile {
+    grid-column: 2;
+    align-items: flex-start;
+  }
+}
+
+.price {
+  font-size: toRem(16);
+  font-weight: 600;
+}
+
+.oldPrice {
+  color: var(--color-text-muted);
+  font-size: toRem(12);
+}
+
+.summary {
+  position: sticky;
+  inset-block-start: toRem(12);
+  display: flex;
+  flex-direction: column;
+  gap: toRem(12);
+  padding: toRem(16);
+  border: var(--border);
+  border-radius: var(--border-radius-medium);
+
+  @include tablet {
+    position: static;
+  }
+}
+
+.summaryTitle {
+  font-size: toRem(20);
+  font-weight: 500;
+}
+
+.totals {
+  display: flex;
+  flex-direction: column;
+  gap: toRem(8);
+  font-size: toRem(14);
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: toRem(12);
+  }
+
+  dd {
+    white-space: nowrap;
+  }
+}
+
+.saving dd {
+  color: var(--color-red);
+}
+
+.total {
+  padding-top: toRem(8);
+  border-top: var(--border);
+  font-size: toRem(18);
+  font-weight: 700;
+}
+
+.checkout {
+  min-height: toRem(44);
+  border: 0;
+  border-radius: var(--border-radius-small);
+  color: var(--color-black);
+  background-color: var(--color-yellow-brand);
+  font: inherit;
+  font-size: toRem(16);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: toRem(2) solid var(--color-blue-grand);
+    outline-offset: toRem(2);
+  }
+
+  @include hover {
+    filter: brightness(0.95);
+  }
+}
+
+.note {
+  color: var(--color-text-muted);
+  font-size: toRem(12);
+}
