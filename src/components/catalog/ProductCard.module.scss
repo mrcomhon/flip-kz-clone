@@ -33,6 +33,32 @@
   padding: toRem(8);
 }
 
+.link {
+  color: inherit;
+  text-decoration: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &::after {
+      outline: toRem(2) solid var(--color-blue-grand);
+      outline-offset: toRem(-2);
+    }
+  }
+}
+
+.card:hover .name {
+  color: var(--color-link);
+}
+
 .priceRow {
   order: 1;
   display: flex;

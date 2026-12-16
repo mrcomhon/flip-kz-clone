@@ -1,0 +1,159 @@
+.page {
+  padding-block: toRem(12) toRem(32);
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: toRem(6);
+  margin: 0 0 toRem(16);
+  padding: 0;
+  list-style: none;
+  color: var(--color-link);
+  font-size: toRem(13);
+
+  li + li::before {
+    content: "›";
+    margin-inline-end: toRem(6);
+    color: var(--color-text-muted);
+  }
+}
+
+// Три колонки как на flip.kz: фото, описание, покупка.
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 33rem) minmax(0, 1fr) toRem(280);
+  align-items: start;
+  gap: toRem(20);
+
+  @include laptop {
+    grid-template-columns: minmax(0, 26rem) minmax(0, 1fr) toRem(270);
+  }
+
+  @include tablet {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.gallery {
+  position: relative;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: toRem(10);
+}
+
+.title {
+  font-size: toRem(26);
+  font-weight: 500;
+  line-height: 1.25;
+
+  @include mobile {
+    font-size: toRem(20);
+  }
+}
+
+.rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: toRem(6);
+  font-size: toRem(13);
+}
+
+.ratingValue {
+  font-weight: 600;
+}
+
+.reviews {
+  color: var(--color-link);
+}
+
+.prices {
+  display: grid;
+  gap: toRem(6);
+  margin: toRem(6) 0;
+
+  div {
+    display: grid;
+    grid-template-columns: toRem(150) auto;
+    align-items: baseline;
+    gap: toRem(8);
+  }
+
+  dt {
+    color: var(--color-text-muted);
+    text-align: end;
+  }
+
+  s {
+    color: var(--color-text-muted);
+  }
+}
+
+.currentPrice {
+  font-size: toRem(18);
+  font-weight: 700;
+}
+
+.description {
+  font-size: toRem(15);
+  line-height: 1.4;
+}
+
+.buyBox {
+  position: sticky;
+  inset-block-start: toRem(12);
+
+  @include tablet {
+    position: static;
+    grid-column: 2;
+  }
+
+  @include mobile {
+    grid-column: auto;
+  }
+}
+
+.details {
+  margin-top: toRem(28);
+  padding-top: toRem(16);
+  border-top: var(--border);
+}
+
+.detailsTitle {
+  margin-bottom: toRem(14);
+  font-size: toRem(20);
+  font-weight: 500;
+}
+
+.specs {
+  display: grid;
+  gap: toRem(10);
+  max-width: toRem(720);
+  font-size: toRem(15);
+
+  div {
+    display: grid;
+    grid-template-columns: toRem(177) minmax(0, 1fr);
+    gap: toRem(12);
+  }
+
+  dd {
+    overflow-wrap: anywhere;
+  }
+}

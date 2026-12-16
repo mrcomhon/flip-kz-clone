@@ -1,0 +1,46 @@
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--border-radius-small);
+  background-color: var(--color-gray-3);
+}
+
+.button {
+  @include flex-center;
+
+  width: toRem(36);
+  height: toRem(36);
+  padding: 0;
+  border: 0;
+  border-radius: var(--border-radius-small);
+  color: var(--color-black);
+  background: none;
+  cursor: pointer;
+
+  svg {
+    width: toRem(18);
+    height: toRem(18);
+  }
+
+  &:disabled {
+    color: var(--color-gray-1);
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: toRem(2) solid var(--color-blue-grand);
+  }
+
+  @include hover {
+    &:not(:disabled) {
+      background-color: #e6e6e6;
+    }
+  }
+}
+
+.value {
+  min-width: toRem(28);
+  font-size: toRem(16);
+  font-weight: 600;
+  text-align: center;
+}

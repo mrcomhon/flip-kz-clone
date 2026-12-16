@@ -49,7 +49,7 @@ const menuItems: MenuListItem[] = [
   },
   {
     id: "cart",
-    href: "#",
+    href: "/cart",
     hasDivider: true,
     icon: <IoCart />,
     translationKey: "cart",

@@ -27,3 +27,27 @@
     height: toRem(30);
   }
 }
+
+.iconWrapper {
+  position: relative;
+  display: flex;
+}
+
+// Как счётчик у сердечка в шапке.
+.count {
+  position: absolute;
+  inset-block-start: toRem(-6);
+  inset-inline-start: calc(100% - #{toRem(14)});
+  display: grid;
+  place-items: center;
+  min-width: toRem(18);
+  height: toRem(18);
+  padding-inline: toRem(5);
+  border-radius: toRem(9);
+  background-color: var(--color-yellow-brand);
+  color: var(--color-black);
+  font-size: toRem(11);
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
