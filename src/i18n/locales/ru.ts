@@ -33,7 +33,15 @@ const ru = {
 
     cart: {
       cartName: "Корзина",
-      cartNumber: "2 товара",
+      cartEmpty: "пуста",
+      items_one: "{{count}} товар",
+      items_few: "{{count}} товара",
+      items_many: "{{count}} товаров",
+      items_other: "{{count}} товара",
+      withCount_one: "Корзина: {{count}} товар",
+      withCount_few: "Корзина: {{count}} товара",
+      withCount_many: "Корзина: {{count}} товаров",
+      withCount_other: "Корзина: {{count}} товара",
     },
 
     favorite: {
@@ -131,6 +139,63 @@ const ru = {
       new: "Новинки",
     },
     allProducts: "Все товары",
+  },
+
+  productPage: {
+    breadcrumbs: "Разделы",
+    reviews_one: "{{count}} отзыв",
+    reviews_few: "{{count}} отзыва",
+    reviews_many: "{{count}} отзывов",
+    reviews_other: "{{count}} отзыва",
+    price: "Цена:",
+    discountPrice: "Цена со скидкой:",
+    saving: "Вы экономите:",
+    buyBox: "Покупка",
+    installment: "В рассрочку {{amount}} × 4 мес.",
+    installmentHint: "Сегодня 0 ₸, первый платёж через месяц после получения",
+    onlyLeftDiscount: "Со скидкой только {{count}} шт.",
+    onlyLeft: "Осталось {{count}} шт.",
+    inStock: "На складе",
+    outOfStock: "Нет в наличии",
+    seller: "Продавец:",
+    city: "Астана",
+    addToCart: "Добавить в корзину",
+    goToCart: "Перейти в корзину",
+    sold: "Продано {{count}}",
+    details: "Детальная информация",
+    similar: "Похожие товары",
+  },
+
+  quantity: {
+    label: "Количество: {{name}}",
+    decrease: "Уменьшить количество",
+    increase: "Увеличить количество",
+  },
+
+  cartPage: {
+    title: "Корзина",
+    emptyTitle: "Корзина пуста",
+    emptyText: "Похоже, вы ещё ничего не добавили.",
+    emptyHint: "Подборки и скидки недели — на главной.",
+    emptyLink: "Перейти на главную",
+    remove: "Удалить",
+    removeLabel: "Удалить из корзины: {{name}}",
+    summary: "Ваш заказ",
+    goods_one: "{{count}} товар на сумму",
+    goods_few: "{{count}} товара на сумму",
+    goods_many: "{{count}} товаров на сумму",
+    goods_other: "{{count}} товара на сумму",
+    discount: "Скидка",
+    delivery: "Доставка",
+    free: "бесплатно",
+    total: "Итого",
+    checkout: "Оформить заказ",
+    demoNote:
+      "Учебный проект: заказ никуда не отправляется, деньги не списываются.",
+    orderedTitle: "Заказ оформлен",
+    orderedText:
+      "Номер заказа — {{number}}. Это учебный проект, поэтому заказ никуда не ушёл, а корзина очищена.",
+    continue: "Вернуться к покупкам",
   },
 
   searchPage: {
