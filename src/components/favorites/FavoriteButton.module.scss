@@ -3,9 +3,9 @@
   --heart-stroke: var(--color-black);
 
   position: absolute;
-  inset-block-start: toRem(8);
-  inset-inline-end: toRem(8);
-  z-index: 1;
+  inset-block-start: toRem(4);
+  inset-inline-end: toRem(4);
+  z-index: 2;
   display: grid;
   place-items: center;
   width: toRem(44);
@@ -37,8 +37,8 @@
 
 .icon {
   display: block;
-  width: toRem(30);
-  height: toRem(30);
+  width: toRem(26);
+  height: toRem(26);
   overflow: visible;
   pointer-events: none;
   transition: transform 0.15s ease;
