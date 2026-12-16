@@ -1,0 +1,17 @@
+.stars {
+  display: inline-flex;
+  gap: toRem(1);
+
+  svg {
+    width: toRem(16);
+    height: toRem(16);
+  }
+}
+
+.filled {
+  color: var(--color-star);
+}
+
+.empty {
+  color: var(--color-gray-1);
+}

@@ -1,0 +1,189 @@
+// Карточка покупки справа: на flip.kz 278px, рамка, скругление 10.
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: toRem(10);
+  padding: toRem(12);
+  border: var(--border);
+  border-radius: var(--border-radius-medium);
+  background-color: var(--color-white);
+  font-size: toRem(14);
+  line-height: 1.35;
+}
+
+.oldRow {
+  display: flex;
+  align-items: center;
+  gap: toRem(8);
+  color: var(--color-text-muted);
+}
+
+.discount {
+  padding: toRem(2) toRem(6);
+  border-radius: toRem(4);
+  color: var(--color-white);
+  background-color: var(--color-red);
+  font-weight: 600;
+}
+
+.price {
+  font-size: toRem(22);
+  font-weight: 700;
+}
+
+.installment {
+  display: flex;
+  flex-direction: column;
+  gap: toRem(4);
+  padding: toRem(10) toRem(12);
+  border-radius: var(--border-radius-small);
+  background-color: var(--color-gray-3);
+
+  b {
+    font-weight: 600;
+  }
+
+  span {
+    color: var(--color-text-muted);
+    font-size: toRem(13);
+  }
+}
+
+.lowStock {
+  color: var(--color-red);
+}
+
+.inStock,
+.outOfStock {
+  display: flex;
+  align-items: center;
+  gap: toRem(8);
+  font-weight: 500;
+
+  &::before {
+    content: "";
+    width: toRem(8);
+    height: toRem(8);
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+}
+
+.inStock {
+  color: #1a843e;
+}
+
+.outOfStock {
+  color: var(--color-text-muted);
+}
+
+.seller {
+  padding: toRem(10) toRem(12);
+  border-radius: var(--border-radius-small);
+  background-color: var(--color-gray-3);
+
+  span {
+    font-weight: 500;
+  }
+}
+
+.delivery {
+  display: flex;
+  flex-direction: column;
+  gap: toRem(4);
+}
+
+.deliveryLine {
+  color: var(--color-text-muted);
+
+  b {
+    display: block;
+    color: var(--color-black);
+    font-weight: 600;
+  }
+}
+
+.city {
+  display: flex;
+  align-items: center;
+  gap: toRem(4);
+
+  svg {
+    width: toRem(16);
+    height: toRem(16);
+    color: var(--color-text-muted);
+  }
+}
+
+.addButton {
+  @include flex-center;
+
+  gap: toRem(8);
+  width: 100%;
+  min-height: toRem(44);
+  padding: toRem(8) toRem(16);
+  border: 0;
+  border-radius: var(--border-radius-small);
+  color: var(--color-black);
+  background-color: var(--color-yellow-brand);
+  font: inherit;
+  font-size: toRem(16);
+  cursor: pointer;
+  transition: filter var(--transition-duration);
+
+  svg {
+    width: toRem(22);
+    height: toRem(22);
+  }
+
+  &:disabled {
+    background-color: var(--color-gray-3);
+    color: var(--color-text-muted);
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: toRem(2) solid var(--color-blue-grand);
+    outline-offset: toRem(2);
+  }
+
+  @include hover {
+    &:not(:disabled) {
+      filter: brightness(0.95);
+    }
+  }
+}
+
+.inCart {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: toRem(8);
+}
+
+.cartLink {
+  @include flex-center;
+
+  flex: 1;
+  min-height: toRem(36);
+  border-radius: var(--border-radius-small);
+  color: var(--color-white);
+  background-color: var(--color-blue-light);
+  text-decoration: none;
+
+  @include hover {
+    background-color: var(--color-blue-grand);
+  }
+}
+
+.sold {
+  display: flex;
+  align-items: center;
+  gap: toRem(8);
+
+  svg {
+    width: toRem(20);
+    height: toRem(20);
+    color: var(--color-text-muted);
+  }
+}
