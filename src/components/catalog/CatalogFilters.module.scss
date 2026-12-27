@@ -1,0 +1,148 @@
+// Размеры с flip.kz: подписи групп 13px серые, пункты 15px,
+// число товаров рядом — 11px серое.
+.filters {
+  display: flex;
+  flex-direction: column;
+}
+
+.group {
+  margin: 0;
+  padding: toRem(14) 0;
+  border: 0;
+
+  & + & {
+    border-top: var(--border);
+  }
+}
+
+// legend в fieldset браузер рисует поверх верхней рамки. float выносит
+// его в обычный поток, и разделитель между группами не перечёркивает подпись.
+legend.groupTitle {
+  float: left;
+  width: 100%;
+
+  & + * {
+    clear: both;
+  }
+}
+
+.groupTitle {
+  margin-bottom: toRem(8);
+  padding: 0;
+  color: var(--color-text-muted);
+  font-size: toRem(13);
+  font-weight: 500;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: toRem(8);
+  padding-block: toRem(4);
+  font-size: toRem(15);
+  cursor: pointer;
+
+  input {
+    width: toRem(16);
+    height: toRem(16);
+    margin: 0;
+    accent-color: var(--color-blue-light);
+    cursor: pointer;
+  }
+
+  &:has(input:disabled) {
+    color: var(--color-gray-1);
+    cursor: default;
+  }
+}
+
+.count {
+  color: var(--color-text-muted);
+  font-size: toRem(11);
+}
+
+.section {
+  display: block;
+  margin-bottom: toRem(6);
+  color: var(--color-link);
+  font-size: toRem(15);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: toRem(6);
+  margin: 0;
+  padding: 0 0 0 toRem(8);
+  list-style: none;
+  font-size: toRem(15);
+}
+
+.link {
+  color: var(--color-black);
+  text-decoration: none;
+
+  @include hover {
+    color: var(--color-link);
+  }
+}
+
+.active {
+  color: var(--color-link);
+  font-weight: 600;
+}
+
+.priceFields {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: toRem(6);
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+}
+
+.priceLabel {
+  display: flex;
+  align-items: center;
+  gap: toRem(4);
+  color: var(--color-text-muted);
+  font-size: toRem(13);
+}
+
+.priceInput {
+  width: toRem(70);
+  height: toRem(30);
+  padding: 0 toRem(6);
+  border: var(--border);
+  border-color: #ccc;
+  border-radius: toRem(4);
+  font: inherit;
+  font-size: toRem(13);
+  color: var(--color-black);
+}
+
+.applyPrice {
+  @include flex-center;
+
+  width: toRem(30);
+  height: toRem(30);
+  padding: 0;
+  border: 0;
+  border-radius: toRem(4);
+  color: var(--color-blue-light);
+  background-color: #e6eef7;
+  cursor: pointer;
+
+  svg {
+    width: toRem(18);
+    height: toRem(18);
+  }
+
+  &:focus-visible {
+    outline: toRem(2) solid var(--color-blue-grand);
+  }
+}
