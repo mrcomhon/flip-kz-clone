@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { ProductCarousel } from "@/components/catalog";
 import { ProductBadges } from "@/components/catalog/ProductBadges";
@@ -48,8 +49,18 @@ export function ProductView({ product }: ProductViewProps) {
       <Container>
         <nav aria-label={t("productPage.breadcrumbs")}>
           <ol className={styles.breadcrumbs}>
-            <li>{t(`categories.${product.category}`)}</li>
-            <li>{product.subcategory}</li>
+            <li>
+              <Link href={`/catalog/${product.category}`}>
+                {t(`categories.${product.category}`)}
+              </Link>
+            </li>
+            <li>
+              <Link
+                href={`/catalog/${product.category}?sub=${encodeURIComponent(product.subcategory)}`}
+              >
+                {product.subcategory}
+              </Link>
+            </li>
           </ol>
         </nav>
 

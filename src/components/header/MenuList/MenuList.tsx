@@ -23,13 +23,13 @@ type MenuListItem = {
 const menuItems: MenuListItem[] = [
   {
     id: "catalog",
-    href: "#",
+    href: "/catalog",
     icon: <MdWindow />,
     translationKey: "catalog",
   },
   {
     id: "discounts",
-    href: "#",
+    href: "/actions",
     icon: <BsFire />,
     translationKey: "discounts",
   },

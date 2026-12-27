@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { ProductCatalog } from "@/components/catalog";
 import { SearchTitle } from "@/components/search/SearchTitle";
 import type { Metadata } from "next";
@@ -22,9 +23,8 @@ export default async function SearchPage({
   const query = getQuery((await searchParams).search);
 
   return (
-    <main>
-      <SearchTitle query={query} />
-      <ProductCatalog searchQuery={query} />
-    </main>
+    <Suspense fallback={null}>
+      <ProductCatalog kind="search" heading={<SearchTitle query={query} />} />
+    </Suspense>
   );
 }

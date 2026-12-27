@@ -1,6 +1,8 @@
 import { expect, it } from "vitest";
 import {
   filterProducts,
+  getFacets,
+  parseProductQuery,
   sortProducts,
 } from "@/components/catalog/filterProducts";
 import { products } from "@/data/productData";
@@ -60,4 +62,61 @@ it("сортировка не меняет исходный массив", () =>
   const before = products.map((product) => product.id);
   sortProducts(products, "priceAsc");
   expect(products.map((product) => product.id)).toEqual(before);
+});
+
+it("галочки фильтра сужают выдачу", () => {
+  const withDiscount = filterProducts({ flags: ["discount"] });
+  expect(withDiscount.every((product) => product.oldPrice)).toBe(true);
+
+  const newAndInStock = filterProducts({ flags: ["new", "stock"] });
+  expect(
+    newAndInStock.every((product) => product.isNew && product.stock > 0),
+  ).toBe(true);
+});
+
+it("цена от и до включительно", () => {
+  const result = filterProducts({ minPrice: 9490, maxPrice: 12490 });
+  expect(result.map((product) => product.price).sort((a, b) => a - b)).toEqual([
+    9490, 9990, 11990, 12490,
+  ]);
+});
+
+it("фильтр по бренду и подразделу", () => {
+  expect(filterProducts({ brands: ["SoundPeak", "Lumio"] })).toHaveLength(3);
+  expect(
+    filterProducts({ category: "clothes", subcategory: "Джинсы" }),
+  ).toHaveLength(1);
+});
+
+it("счётчики считаются по разделу целиком", () => {
+  const facets = getFacets({ category: "kids", flags: ["discount"] });
+  expect(facets.total).toBe(5);
+  expect(facets.flags.stock).toBe(4);
+  expect(facets.flags.new).toBe(1);
+  expect(facets.brands).toEqual([{ name: "LEGO", count: 5 }]);
+  expect(facets.price).toEqual({ min: 24990, max: 89990 });
+});
+
+it("пустой раздел — пустые счётчики и нет цены", () => {
+  const facets = getFacets({ category: "books" });
+  expect(facets.total).toBe(0);
+  expect(facets.price).toBeNull();
+});
+
+it("разбор адреса пропускает мусор", () => {
+  const query = parseProductQuery(
+    new URLSearchParams(
+      "category=nope&sort=cheap&min=abc&max=5000&discount=1&new=0&brand=LEGO",
+    ),
+  );
+  expect(query).toEqual({
+    search: undefined,
+    category: undefined,
+    subcategory: undefined,
+    flags: ["discount"],
+    minPrice: undefined,
+    maxPrice: 5000,
+    brands: ["LEGO"],
+    sort: undefined,
+  });
 });

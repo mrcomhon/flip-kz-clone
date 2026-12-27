@@ -1,11 +1,151 @@
-.notFound {
+// Две колонки как на flip.kz: фильтр 242px слева и товары справа.
+.layout {
+  display: grid;
+  grid-template-columns: toRem(222) minmax(0, 1fr);
+  align-items: start;
+  gap: toRem(20);
+  padding-block: toRem(4) toRem(32);
+
+  @include tablet {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+.sidebar {
+  @include tablet {
+    display: none;
+    order: 1;
+    margin-bottom: toRem(12);
+    padding: 0 toRem(12);
+    border: var(--border);
+    border-radius: var(--border-radius-medium);
+  }
+}
+
+.sidebarOpen {
+  @include tablet {
+    display: block;
+  }
+}
+
+// На планшете колонка товаров «растворяется» в сетке, чтобы фильтр
+// встал между панелью сортировки и товарами.
+.content {
+  min-width: 0;
+
+  @include tablet {
+    display: contents;
+  }
+}
+
+.results {
+  @include tablet {
+    order: 2;
+  }
+}
+
+.title {
+  padding-block: toRem(16) toRem(10);
+  font-size: toRem(26);
   font-weight: 500;
-  color: #111827; /* Темно-серый */
-  margin-block: fluid(60, 20);
-  margin-inline: 0;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+
+  @include mobile {
+    font-size: toRem(22);
+  }
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: toRem(8) toRem(16);
+  margin-bottom: toRem(4);
+
+  @include tablet {
+    order: 0;
+    margin-bottom: toRem(12);
+  }
+}
+
+// Серая «пилюля» сортировки, как «⇅ Популярные ▾» на flip.kz.
+.sort {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-inline-start: toRem(12);
+  border-radius: var(--border-radius-small);
+  background-color: var(--color-gray-3);
+
+  svg {
+    width: toRem(16);
+    height: toRem(16);
+    color: var(--color-text-muted);
+  }
+
+  select {
+    height: toRem(36);
+    padding: 0 toRem(12) 0 toRem(6);
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: toRem(15);
+    color: var(--color-black);
+    cursor: pointer;
+  }
+
+  &:focus-within {
+    outline: toRem(2) solid var(--color-blue-grand);
+  }
+}
+
+.filtersToggle {
+  display: none;
+  align-items: center;
+  gap: toRem(6);
+  height: toRem(36);
+  padding: 0 toRem(12);
+  border: 0;
+  border-radius: var(--border-radius-small);
+  background-color: var(--color-gray-3);
+  font: inherit;
+  font-size: toRem(15);
+  cursor: pointer;
+
+  svg {
+    width: toRem(18);
+    height: toRem(18);
+  }
+
+  @include tablet {
+    display: inline-flex;
+  }
+}
+
+.found {
+  color: var(--color-text-muted);
+  font-size: toRem(14);
+}
+
+.reset {
+  padding: 0;
+  border: 0;
+  color: var(--color-link);
+  background: none;
+  font: inherit;
+  font-size: toRem(14);
+  cursor: pointer;
+}
+
+.notFound {
+  margin-block: fluid(48, 20);
+  color: var(--color-black);
+  font-weight: 500;
   line-height: 1.4;
   text-align: center;
   overflow-wrap: anywhere;
 
-  @include fluid-text(64, 24);
+  @include fluid-text(28, 20);
 }
