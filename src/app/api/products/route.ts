@@ -1,16 +1,14 @@
-import { isCategoryKey } from "@/data/categories";
-import { filterProducts, isSortKey } from "@/components/catalog/filterProducts";
+import {
+  filterProducts,
+  getFacets,
+  parseProductQuery,
+} from "@/components/catalog/filterProducts";
 
 export async function GET(request: Request) {
-  const params = new URL(request.url).searchParams;
-  const category = params.get("category") ?? "";
-  const sort = params.get("sort") ?? "";
+  const query = parseProductQuery(new URL(request.url).searchParams);
 
-  return Response.json(
-    filterProducts({
-      search: params.get("search") ?? "",
-      category: isCategoryKey(category) ? category : undefined,
-      sort: isSortKey(sort) ? sort : undefined,
-    }),
-  );
+  return Response.json({
+    items: filterProducts(query),
+    facets: getFacets(query),
+  });
 }
