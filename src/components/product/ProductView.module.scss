@@ -12,6 +12,15 @@
   color: var(--color-link);
   font-size: toRem(13);
 
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    @include hover {
+      text-decoration: underline;
+    }
+  }
+
   li + li::before {
     content: "›";
     margin-inline-end: toRem(6);
