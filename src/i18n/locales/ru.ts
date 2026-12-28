@@ -162,6 +162,7 @@ const ru = {
     addToCart: "Добавить в корзину",
     goToCart: "Перейти в корзину",
     sold: "Продано {{count}}",
+    help: "Помощь",
     details: "Детальная информация",
     similar: "Похожие товары",
   },
@@ -236,6 +237,16 @@ const ru = {
     reset: "Сбросить фильтры",
     showFilters: "Фильтры",
     allProducts: "Все товары",
+  },
+
+  infoPage: {
+    nav: "Информация",
+    groups: {
+      buyers: "Покупателям",
+      company: "Компания",
+      partners: "Партнёрам",
+    },
+    repository: "Репозиторий FlipClone на GitHub",
   },
 
   searchPage: {

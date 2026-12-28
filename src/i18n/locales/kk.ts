@@ -165,6 +165,7 @@ const kk = {
     addToCart: "Себетке қосу",
     goToCart: "Себетке өту",
     sold: "Сатылды: {{count}}",
+    help: "Көмек",
     details: "Толық ақпарат",
     similar: "Ұқсас тауарлар",
   },
@@ -238,6 +239,16 @@ const kk = {
     reset: "Сүзгілерді тазарту",
     showFilters: "Сүзгілер",
     allProducts: "Барлық тауарлар",
+  },
+
+  infoPage: {
+    nav: "Ақпарат",
+    groups: {
+      buyers: "Сатып алушыларға",
+      company: "Компания",
+      partners: "Серіктестерге",
+    },
+    repository: "GitHub-тағы FlipClone репозиторийі",
   },
 
   searchPage: {
