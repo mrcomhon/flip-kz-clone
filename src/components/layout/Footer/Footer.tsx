@@ -10,6 +10,7 @@ import Instagram from "@/assets/footer/instagram.svg?react";
 import Tiktok from "@/assets/footer/tiktok.svg?react";
 import Threads from "@/assets/footer/threads.svg?react";
 import type { ComponentType, SVGProps } from "react";
+import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import type { Locale } from "@/i18n/locales/ru";
 
@@ -39,22 +40,22 @@ const columns: FooterColumn[] = [
     links: [
       {
         key: "help",
-        href: "#",
+        href: "/info/help",
         label: "help",
       },
       {
         key: "delivery",
-        href: "#",
+        href: "/info/delivery",
         label: "delivery",
       },
       {
         key: "return",
-        href: "#",
+        href: "/info/return",
         label: "return",
       },
       {
         key: "gift",
-        href: "#",
+        href: "/info/gift-cards",
         label: "gift",
       },
     ],
@@ -64,17 +65,17 @@ const columns: FooterColumn[] = [
     links: [
       {
         key: "about",
-        href: "#",
+        href: "/info/about",
         label: "about",
       },
       {
         key: "contacts",
-        href: "#",
+        href: "/info/contacts",
         label: "contacts",
       },
       {
         key: "job",
-        href: "#",
+        href: "/info/jobs",
         label: "job",
       },
     ],
@@ -84,22 +85,22 @@ const columns: FooterColumn[] = [
     links: [
       {
         key: "orders",
-        href: "#",
+        href: "/info/parcels",
         label: "orders",
       },
       {
         key: "business",
-        href: "#",
+        href: "/info/business",
         label: "business",
       },
       {
         key: "point",
-        href: "#",
+        href: "/info/flip-point",
         label: "point",
       },
       {
         key: "seller",
-        href: "#",
+        href: "/info/sell",
         label: "seller",
       },
     ],
@@ -148,7 +149,9 @@ export function Footer() {
                 {column.links.map((link) => {
                   return (
                     <li key={link.key}>
-                      <a href={link.href}>{t(`footer.links.${link.label}`)}</a>
+                      <Link href={link.href}>
+                        {t(`footer.links.${link.label}`)}
+                      </Link>
                     </li>
                   );
                 })}
@@ -158,7 +161,9 @@ export function Footer() {
             <ul className={styles.mobileList} role="list">
               {allLinks.map((link) => (
                 <li key={link.key}>
-                  <a href={link.href}>{t(`footer.links.${link.label}`)}</a>
+                  <Link href={link.href}>
+                    {t(`footer.links.${link.label}`)}
+                  </Link>
                 </li>
               ))}
             </ul>

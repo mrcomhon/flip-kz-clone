@@ -35,7 +35,7 @@ const menuItems: MenuListItem[] = [
   },
   {
     id: "gifts",
-    href: "#",
+    href: "/info/gift-cards",
     hasDivider: true,
     icon: <BsFillCreditCardFill />,
     translationKey: "giftCards",
@@ -63,19 +63,19 @@ const menuItems: MenuListItem[] = [
   },
   {
     id: "help",
-    href: "#",
+    href: "/info/help",
     icon: <MdHelp />,
     translationKey: "help",
   },
   {
     id: "delivery",
-    href: "#",
+    href: "/info/delivery",
     icon: <BiLogoTelegram />,
     translationKey: "deliveryMethods",
   },
   {
     id: "payment",
-    href: "#",
+    href: "/info/payment",
     hasDivider: true,
     icon: <BsCurrencyDollar />,
     translationKey: "paymentMethods",

@@ -1,0 +1,76 @@
+.layout {
+  display: grid;
+  grid-template-columns: toRem(222) minmax(0, 1fr);
+  align-items: start;
+  gap: toRem(20);
+  padding-block: toRem(16) toRem(40);
+
+  @include tablet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: toRem(16);
+
+  @include tablet {
+    order: 1;
+    padding-top: toRem(16);
+    border-top: var(--border);
+  }
+}
+
+.groupTitle {
+  margin-bottom: toRem(6);
+  color: var(--color-text-muted);
+  font-size: toRem(13);
+  font-weight: 500;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: toRem(6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Ссылки как в блоке «Помощь» на flip.kz: синие, 15px.
+.link {
+  color: var(--color-link);
+  font-size: toRem(15);
+  text-decoration: none;
+
+  @include hover {
+    text-decoration: underline;
+  }
+}
+
+.active {
+  color: var(--color-black);
+  font-weight: 600;
+}
+
+.article {
+  max-width: toRem(760);
+}
+
+.title {
+  margin-bottom: toRem(16);
+  font-size: toRem(26);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.paragraph {
+  margin-bottom: toRem(12);
+  font-size: toRem(16);
+  line-height: 1.5;
+}
+
+.external {
+  color: var(--color-link);
+}
