@@ -187,3 +187,36 @@
     color: var(--color-text-muted);
   }
 }
+
+// Блок «Помощь» внизу карточки покупки, как на flip.kz.
+.help {
+  margin: toRem(4) toRem(-12) toRem(-12);
+  padding: toRem(12);
+  border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium);
+  background-color: var(--color-gray-3);
+}
+
+.helpTitle {
+  margin-bottom: toRem(8);
+  color: var(--color-link);
+  font-size: toRem(17);
+  font-weight: 500;
+}
+
+.helpList {
+  display: flex;
+  flex-direction: column;
+  gap: toRem(6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    color: var(--color-link);
+    text-decoration: none;
+
+    @include hover {
+      text-decoration: underline;
+    }
+  }
+}

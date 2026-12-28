@@ -127,6 +127,25 @@ export function BuyBox({ product, className }: BuyBoxProps) {
           {t("productPage.sold", { count: formatSold(product.sold) })}
         </span>
       </p>
+
+      <nav className={styles.help} aria-labelledby="buy-box-help">
+        <h2 id="buy-box-help" className={styles.helpTitle}>
+          {t("productPage.help")}
+        </h2>
+        <ul role="list" className={styles.helpList}>
+          <li>
+            <Link href="/info/delivery">
+              {t("header.menu.deliveryMethods")}
+            </Link>
+          </li>
+          <li>
+            <Link href="/info/payment">{t("header.menu.paymentMethods")}</Link>
+          </li>
+          <li>
+            <Link href="/info/contacts">{t("header.auth.contacts")}</Link>
+          </li>
+        </ul>
+      </nav>
     </aside>
   );
 }
