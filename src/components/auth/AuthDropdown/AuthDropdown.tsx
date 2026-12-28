@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import type { Locale } from "@/i18n/locales/ru";
 import styles from "./AuthDropdown.module.scss";
@@ -29,12 +30,12 @@ const menuItems: DropdownMenuItem[] = [
   },
   {
     id: "contacts",
-    href: "#",
+    href: "/info/contacts",
     translationKey: "contacts",
   },
   {
     id: "help",
-    href: "#",
+    href: "/info/help",
     translationKey: "help",
   },
 ];
@@ -47,7 +48,9 @@ export function AuthDropdown({ menuId }: AuthDropdownProps) {
       <ul>
         {menuItems.map((item) => (
           <li key={item.id}>
-            <a href={item.href}>{t(`header.auth.${item.translationKey}`)}</a>
+            <Link href={item.href}>
+              {t(`header.auth.${item.translationKey}`)}
+            </Link>
           </li>
         ))}
       </ul>
